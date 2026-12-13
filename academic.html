@@ -376,18 +376,16 @@
         return response.json();
       })
       .then(files => {
-        const artworkOrder = [
-          'Icing On The Cake.jpeg'
-        ];
         artworks = files
           .filter(file => file.type === 'file' && imageExtensions.test(file.name))
           .sort((a, b) => {
-            const indexA = artworkOrder.indexOf(a.name);
-            const indexB = artworkOrder.indexOf(b.name);
-            if (indexA === -1 && indexB === -1) return a.name.localeCompare(b.name);
-            if (indexA === -1) return 1;
-            if (indexB === -1) return -1;
-            return indexA - indexB;
+            const numberA = a.name.match(/\d+/);
+            const numberB = b.name.match(/\d+/);
+            if (numberA && numberB) {
+              const difference = Number(numberB[0]) - Number(numberA[0]);
+              if (difference !== 0) return difference;
+            }
+            return a.name.localeCompare(b.name);
           });
         if (!artworks.length) {
           showMessage('Add academic artwork photos to images/academic');
