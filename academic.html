@@ -142,9 +142,8 @@
     width: min(1180px, 100%);
     max-height: calc(100dvh - 96px);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 190px;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    gap: 32px;
   }
   .lightbox-image {
     max-width: 100%;
@@ -155,9 +154,6 @@
     display: block;
     justify-self: center;
   }
-  .lightbox-info { color: rgba(255, 255, 255, 0.72); }
-  .lightbox-info h2 { font-size: 0.82rem; font-weight: 400; line-height: 1.45; margin-bottom: 8px; }
-  .lightbox-info p { font-size: 0.72rem; color: rgba(255, 255, 255, 0.52); }
   .lightbox-close, .lightbox-nav {
     position: absolute;
     z-index: 1;
@@ -178,9 +174,8 @@
     .artwork-grid { gap: 32px; }
     .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
     .lightbox { padding: 56px 24px 24px; }
-    .lightbox-content { grid-template-columns: 1fr; gap: 14px; justify-items: center; }
+    .lightbox-content { grid-template-columns: 1fr; justify-items: center; }
     .lightbox-image { max-height: calc(100dvh - 170px); }
-    .lightbox-info { width: min(100%, 600px); }
     .lightbox-prev { left: 10px; }
     .lightbox-next { right: 10px; }
   }
@@ -284,10 +279,6 @@
     <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous artwork">&lsaquo;</button>
     <div class="lightbox-content">
       <img class="lightbox-image" id="lightbox-image" alt="">
-      <div class="lightbox-info" aria-live="polite">
-        <h2 id="lightbox-title"></h2>
-        <p id="lightbox-price"></p>
-      </div>
     </div>
     <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Next artwork">&rsaquo;</button>
   </div>
@@ -316,41 +307,11 @@
     const artworkGrid = document.getElementById('artwork-grid');
     const lightbox = document.getElementById('lightbox');
     const lightboxImage = document.getElementById('lightbox-image');
-    const lightboxTitle = document.getElementById('lightbox-title');
-    const lightboxPrice = document.getElementById('lightbox-price');
     const lightboxClose = document.getElementById('lightbox-close');
-    const artworkPrices = {
-      'fahad': '$5,000.00',
-      'lyla baby and toys': '$5,000.00',
-      'river trip': '$5,000.00',
-      'untitled': '$5,000.00',
-      'icing on the cake': '$5,000.00',
-      'benson': 'Private collection',
-      'woman on the rock, river study': '$450.00',
-      'as we grow old': '$1,200.00',
-      'anderson park, late summer': '$320.00',
-      'backyard, morning light': '$280.00',
-      'study of a pear and knife': '$190.00',
-      'old barn, west orange': '$400.00',
-      'garden path in late bloom': '$310.00',
-      'rooftops at dusk': '$380.00'
-    };
     const imageExtensions = /\.(avif|gif|jpe?g|png|webp)$/i;
     const contentsUrl = 'https://api.github.com/repos/jakeyeh-art/Website/contents/images/academic?ref=main';
     let artworks = [];
     let activeArtworkIndex = 0;
-
-    function titleFromFilename(filename) {
-      const normalizedName = filename.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
-      const titleOverrides = {
-        'Fahad': 'Fahad',
-        'Lyla': 'Lyla Baby and Toys',
-        'River Trip': 'River Trip',
-        'Untitled': 'Untitled'
-      };
-      const baseTitle = normalizedName.replace(/\b\w/g, character => character.toUpperCase());
-      return titleOverrides[baseTitle] || baseTitle;
-    }
 
     function showMessage(message) {
       artworkGrid.innerHTML = `<p class="gallery-message">${message}</p>`;
@@ -360,9 +321,6 @@
       activeArtworkIndex = (index + artworks.length) % artworks.length;
       const artwork = artworks[activeArtworkIndex];
       lightboxImage.src = artwork.image;
-      lightboxImage.alt = artwork.title;
-      lightboxTitle.textContent = artwork.title;
-      lightboxPrice.textContent = artwork.price;
     }
 
     function closeLightbox() {
@@ -392,13 +350,10 @@
           return;
         }
         artworks = artworks.map(file => {
-          const title = titleFromFilename(file.name).replace(/^\s*20\d{2}\s*[-–—_]?\s*/, '');
           const yearMatch = file.name.match(/\b(20\d{2})\b/);
           return {
             image: file.download_url,
-            title,
-            year: yearMatch ? yearMatch[1] : null,
-            price: artworkPrices[title.toLowerCase()] || 'Price on request'
+            year: yearMatch ? yearMatch[1] : null
           };
         });
         const grouped = artworks.reduce((groups, artwork) => {
@@ -418,8 +373,8 @@
             const index = globalIndex++;
             return `
               <div class="painting-card">
-                <button type="button" class="painting-button" data-index="${index}" aria-label="Open ${artwork.title}">
-                  <div class="painting-img"><img src="${artwork.image}" alt="${artwork.title}" loading="lazy"></div>
+                <button type="button" class="painting-button" data-index="${index}" aria-label="Open academic artwork">
+                  <div class="painting-img"><img src="${artwork.image}" alt="" loading="lazy"></div>
                 </button>
               </div>
             `;
