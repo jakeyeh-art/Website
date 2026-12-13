@@ -411,14 +411,14 @@
           };
         });
         const grouped = artworks.reduce((groups, artwork) => {
-          const year = artwork.year || 'Other';
+          const year = artwork.year || '';
           if (!groups[year]) groups[year] = [];
           groups[year].push(artwork);
           return groups;
         }, {});
         const sortedYears = Object.keys(grouped).sort((a, b) => {
-          if (a === 'Other') return 1;
-          if (b === 'Other') return -1;
+          if (!a) return 1;
+          if (!b) return -1;
           return Number(b) - Number(a);
         });
         let globalIndex = 0;
@@ -435,7 +435,9 @@
               </div>
             `;
           }).join('');
-          return `<section class="year-section"><h2 class="year-heading">${year}</h2><div class="year-grid">${cards}</div></section>`;
+          return year
+            ? `<section class="year-section"><h2 class="year-heading">${year}</h2><div class="year-grid">${cards}</div></section>`
+            : `<div class="year-grid">${cards}</div>`;
         }).join('');
         artworkGrid.querySelectorAll('.painting-button').forEach(button => {
           button.addEventListener('click', () => {
