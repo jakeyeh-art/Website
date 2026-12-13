@@ -128,13 +128,6 @@
     display: block;
   }
 
-  .painting-caption {
-    margin-top: 10px;
-    color: rgba(255, 255, 255, 0.68);
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-  }
-
   .lightbox[hidden] { display: none; }
   .lightbox {
     position: fixed;
@@ -423,7 +416,6 @@
         });
         let globalIndex = 0;
         artworkGrid.innerHTML = sortedYears.map(year => {
-          const yearStart = globalIndex;
           const cards = grouped[year].map(artwork => {
             const index = globalIndex++;
             return `
@@ -431,7 +423,6 @@
                 <button type="button" class="painting-button" data-index="${index}" aria-label="Open ${artwork.title}">
                   <div class="painting-img"><img src="${artwork.image}" alt="${artwork.title}" loading="lazy"></div>
                 </button>
-                <p class="painting-caption">${artwork.title}</p>
               </div>
             `;
           }).join('');
