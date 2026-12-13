@@ -6,14 +6,14 @@
   <link rel="icon" href="images/Stamp.png?v=2" type="image/png">
 <title>ARTWORK | JAKE YEN PO YEH</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root { --cream: #000; --ink: #fff; --olive: #c7c7c7; --olive-dark: #202020; --line: rgba(255, 255, 255, 0.3); --sold: #b6512f; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Jost', sans-serif; color: var(--ink); background: var(--cream); -webkit-font-smoothing: antialiased; }
+  body { font-family: 'IBM Plex Mono', monospace; color: var(--ink); background: var(--cream); -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
-  nav { display: flex; align-items: center; justify-content: space-between; padding: 28px 48px; border-bottom: 1px solid var(--line); }
-  .logo { font-family: 'Bungee', sans-serif; font-size: 1.35rem; line-height: 0.94; letter-spacing: 0.04em; text-transform: uppercase; max-width: 220px; white-space: normal; word-break: break-word; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 28px 48px; }
+  .logo { font-family: 'IBM Plex Mono', monospace; font-size: 1.35rem; line-height: 0.94; letter-spacing: 0.04em; text-transform: uppercase; max-width: 220px; white-space: normal; word-break: break-word; }
   .nav-links { display: flex; gap: 36px; list-style: none; }
   .nav-links a { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; padding-bottom: 4px; border-bottom: 1px solid transparent; }
   .nav-links a:hover { border-bottom-color: var(--ink); }
@@ -24,8 +24,8 @@
   .detail-image { width: 100%; min-height: 280px; display: grid; place-items: center; background: var(--artwork-color, #e8e1d2); }
   .detail-image img { max-width: 100%; max-height: calc(100vh - 180px); width: auto; height: auto; object-fit: contain; display: block; }
   .detail-image span { padding: 12px 16px; background: rgba(0,0,0,0.78); color: #fff; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; }
-  .detail-copy h1 { font-family: 'Jost', sans-serif; font-size: 3.5rem; font-weight: 500; line-height: 1; margin-bottom: 24px; }
-  .detail-copy p { font-family: 'Jost', sans-serif; font-size: 1.3rem; line-height: 1.55; }
+  .detail-copy h1 { font-family: 'IBM Plex Mono', monospace; font-size: 3.5rem; font-weight: 500; line-height: 1; margin-bottom: 24px; }
+  .detail-copy p { font-family: 'IBM Plex Mono', monospace; font-size: 1.3rem; line-height: 1.55; }
   .detail-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .meta { display: grid; gap: 8px; margin: 30px 0; font-size: 0.86rem; }
   .meta strong { font-weight: 500; }
@@ -34,8 +34,8 @@
   footer { background: #000; color: #fff; padding: 44px 32px 24px; text-align: center; }
   footer h2 { font-size: 2rem; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 10px; }
   .subscribe-form { display: flex; max-width: 420px; margin: 0 auto; gap: 10px; }
-  .subscribe-form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1px; background: #202020; color: #fff; font: 0.85rem 'Jost', sans-serif; }
-  .subscribe-form button { padding: 12px 20px; border: none; background: #202020; color: #fff; font: 0.72rem 'Jost', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .subscribe-form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1px; background: #202020; color: #fff; font: 0.85rem 'IBM Plex Mono', monospace; }
+  .subscribe-form button { padding: 12px 20px; border: none; background: #202020; color: #fff; font: 0.72rem 'IBM Plex Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
   .subscribe-form button:hover { background: #343434; }
   .footer-bottom { max-width: 1160px; margin: 38px auto 0; padding: 22px 0 0 40px; border-top: 1px solid rgba(255,255,255,0.25); display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 14px 24px; font-size: 0.7rem; letter-spacing: 0.05em; position: relative; }
   .footer-bottom .made-with { color: rgba(255,255,255,0.68); margin-right: auto; }
@@ -51,8 +51,9 @@
     <div class="logo">JAKE YEN PO YEH</div>
     <ul class="nav-links">
       <li><a href="index.html">HOME</a></li>
-      <li><a href="artworks.html">ARTWORKS</a></li>
-      <li><a href="patrons.html">PATRONS</a></li>
+      <li><a href="artworks.html">CURRENT</a></li>
+      <li><a href="academic.html">ACADEMIC</a></li>
+      <li><a href="resume.html">RESUME</a></li>
       <li><a href="inquire.html">INQUIRE</a></li>
       <li><a href="about.html">ABOUT</a></li>
     </ul>
@@ -62,7 +63,7 @@
   </nav>
 
   <main class="content">
-    <a class="back-link" href="artworks.html">Back to artworks</a>
+    <a class="back-link" href="artworks.html">Back to current works</a>
     <div class="artwork-detail">
       <div class="detail-image" id="detail-image"><span>painting photo</span></div>
       <div class="detail-copy">

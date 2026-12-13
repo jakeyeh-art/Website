@@ -6,14 +6,14 @@
   <link rel="icon" href="images/Stamp.png?v=2" type="image/png">
 <title>INQUIRE | JAKE YEN PO YEH</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root { --cream: #000; --ink: #fff; --olive: #c7c7c7; --olive-dark: #202020; --line: rgba(255, 255, 255, 0.3); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Jost', sans-serif; color: var(--ink); background: var(--cream); -webkit-font-smoothing: antialiased; }
+  body { font-family: 'IBM Plex Mono', monospace; color: var(--ink); background: var(--cream); -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
-  nav { display: flex; align-items: center; justify-content: space-between; padding: 28px 48px; border-bottom: 1px solid var(--line); }
-  .logo { font-family: 'Bungee', sans-serif; font-size: 1.35rem; line-height: 0.94; letter-spacing: 0.04em; text-transform: uppercase; max-width: 220px; white-space: normal; word-break: break-word; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 28px 48px; }
+  .logo { font-family: 'IBM Plex Mono', monospace; font-size: 1.35rem; line-height: 0.94; letter-spacing: 0.04em; text-transform: uppercase; max-width: 220px; white-space: normal; word-break: break-word; }
   .nav-links { display: flex; gap: 36px; list-style: none; }
   .nav-links a { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; padding-bottom: 4px; border-bottom: 1px solid transparent; }
   .nav-links a.active, .nav-links a:hover { border-bottom-color: var(--ink); }
@@ -21,22 +21,22 @@
   .nav-right svg { width: 17px; height: 17px; display: block; }
   .content { max-width: 930px; margin: 0 auto; padding: 88px 32px 120px; }
   .eyebrow { color: var(--olive); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 22px; }
-  h1 { font-family: 'Jost', sans-serif; font-size: 2.75rem; font-weight: 500; line-height: 0.95; margin-bottom: 28px; }
-  .intro { max-width: 630px; font-family: 'Jost', sans-serif; font-size: 1.35rem; line-height: 1.55; margin-bottom: 54px; }
+  h1 { font-family: 'IBM Plex Mono', monospace; font-size: 2.75rem; font-weight: 500; line-height: 0.95; margin-bottom: 28px; text-transform: uppercase; }
+  .intro { max-width: 630px; font-family: 'IBM Plex Mono', monospace; font-size: 1.35rem; line-height: 1.55; margin-bottom: 54px; }
   form { display: grid; gap: 24px; }
   label { display: grid; gap: 9px; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
-  input, textarea { width: 100%; border: 1px solid var(--line); border-radius: 1px; background: #202020; color: var(--ink); font: 1rem 'Jost', sans-serif; padding: 13px 14px; }
+  input, textarea { width: 100%; border: 1px solid var(--line); border-radius: 1px; background: #202020; color: var(--ink); font: 1rem 'IBM Plex Mono', monospace; padding: 13px 14px; }
   textarea { min-height: 180px; resize: vertical; }
   input:focus, textarea:focus { outline: 2px solid var(--olive); outline-offset: 2px; }
-  button { justify-self: start; border: 0; background: var(--olive); color: #fff; cursor: pointer; padding: 14px 22px; font: 0.72rem 'Jost', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+  button { justify-self: start; border: 0; background: var(--olive); color: #fff; cursor: pointer; padding: 14px 22px; font: 0.72rem 'IBM Plex Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; }
   button:hover { background: #5f5a42; }
   .form-note { color: rgba(255, 255, 255, 0.68); font-size: 0.78rem; line-height: 1.5; }
   footer { background: #000; color: #fff; padding: 44px 32px 24px; text-align: center; }
   footer h2 { font-size: 2rem; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 10px; }
   footer p.sub { color: rgba(255, 255, 255, 0.72); font-size: 0.85rem; margin-bottom: 26px; }
   .subscribe-form { display: flex; max-width: 420px; margin: 0 auto; gap: 10px; }
-  .subscribe-form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1px; background: #202020; color: #fff; font: 0.85rem 'Jost', sans-serif; }
-  .subscribe-form button { padding: 12px 20px; border: none; background: #202020; color: #fff; font: 0.72rem 'Jost', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .subscribe-form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1px; background: #202020; color: #fff; font: 0.85rem 'IBM Plex Mono', monospace; }
+  .subscribe-form button { padding: 12px 20px; border: none; background: #202020; color: #fff; font: 0.72rem 'IBM Plex Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
   .subscribe-form button:hover { background: #343434; }
   .footer-bottom { max-width: 1160px; margin: 38px auto 0; padding: 22px 0 0 40px; border-top: 1px solid rgba(244,241,232,0.25); display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 14px 24px; font-size: 0.7rem; letter-spacing: 0.05em; position: relative; }
   .footer-bottom .made-with { color: #cfcab8; margin-right: auto; }
@@ -44,7 +44,7 @@
   .footer-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
   .footer-bottom .subscribe-form { position: absolute; top: 50%; left: 50%; margin: 0; transform: translate(-50%, -50%); }
   @media (max-width: 600px) { .footer-bottom { padding: 18px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 16px 12px; } .footer-bottom .subscribe-form { position: static; grid-column: 1 / -1; grid-row: 1; width: 100%; transform: none; } .footer-bottom .made-with { grid-column: 1; grid-row: 2; margin-right: 0; align-self: center; } .made-with img { width: 48px; } .footer-links { grid-column: 2; grid-row: 2; gap: 8px 12px; justify-content: flex-end; align-items: center; } }
-  @media (max-width: 900px) { nav { position: relative; min-height: 95px; padding: 20px 24px; flex-wrap: wrap; row-gap: 14px; } .logo { flex: 1 1 180px; max-width: 180px; font-size: clamp(0.78rem, 3.8vw, 1.2rem); line-height: 0.96; } .nav-right { position: absolute; top: 20px; right: 24px; } .nav-links { order: 3; flex-basis: 100%; min-width: 0; width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; } .nav-links li { min-width: 0; text-align: center; } .nav-links a { font-size: clamp(0.48rem, 2.5vw, 0.65rem); letter-spacing: 0.08em; white-space: nowrap; } .content { padding: 64px 24px 90px; } h1 { font-size: 2.2rem; } }
+  @media (max-width: 900px) { nav { position: relative; min-height: 95px; padding: 20px 24px; flex-wrap: wrap; row-gap: 14px; } .logo { flex: 1 1 180px; max-width: 180px; font-size: clamp(0.78rem, 3.8vw, 1.2rem); line-height: 0.96; } .nav-right { position: absolute; top: 20px; right: 24px; } .nav-links { order: 3; flex-basis: 100%; min-width: 0; width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; } .nav-links li { min-width: 0; text-align: center; } .nav-links a { font-size: clamp(0.48rem, 2.5vw, 0.65rem); letter-spacing: 0.08em; white-space: nowrap; } .content { padding: 64px 24px 90px; } h1 { font-size: 2.2rem; } }
 </style>
 </head>
 <body>
@@ -52,8 +52,9 @@
     <div class="logo">JAKE YEN PO YEH</div>
     <ul class="nav-links">
       <li><a href="index.html">HOME</a></li>
-      <li><a href="artworks.html">ARTWORKS</a></li>
-      <li><a href="patrons.html">PATRONS</a></li>
+      <li><a href="artworks.html">CURRENT</a></li>
+      <li><a href="academic.html">ACADEMIC</a></li>
+      <li><a href="resume.html">RESUME</a></li>
       <li><a href="inquire.html" class="active">INQUIRE</a></li>
       <li><a href="about.html">ABOUT</a></li>
     </ul>
@@ -63,7 +64,7 @@
   </nav>
 
   <main class="content">
-    <h1>Inquire</h1>
+    <h1>INQUIRE</h1>
     <p class="intro">For questions about available work, commissions, or studio visits, leave a note below. I will get back to you as soon as I can.</p>
     <form action="https://formspree.io/f/xbgjrqeo" method="POST">
       <label for="name">Name<input id="name" name="name" type="text" autocomplete="name" required></label>
@@ -82,8 +83,9 @@
         <button type="submit">Subscribe</button>
       </form>
       <div class="footer-links">
-        <a href="artworks.html">Artworks</a>
-        <a href="patrons.html">Patrons</a>
+        <a href="artworks.html">Current</a>
+        <a href="academic.html">Academic</a>
+        <a href="resume.html">Resume</a>
         <a href="inquire.html">Inquire</a>
         <a href="about.html">About</a>
         <a href="https://instagram.com/jakeyeh_art">Instagram</a>

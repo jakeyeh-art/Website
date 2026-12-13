@@ -6,14 +6,14 @@
 <link rel="icon" href="images/Stamp.png?v=2" type="image/png">
 <title>COMPLETED PATRON WORKS | JAKE YEN PO YEH</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root { --black: #000; --ink: #fff; --muted: rgba(255,255,255,0.68); --panel: #202020; --line: rgba(255,255,255,0.2); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Jost', sans-serif; color: var(--ink); background: var(--black); -webkit-font-smoothing: antialiased; }
+  body { font-family: 'IBM Plex Mono', monospace; color: var(--ink); background: var(--black); -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   nav { display: flex; align-items: center; justify-content: space-between; padding: 28px 48px; border-bottom: 1px solid var(--line); }
-  .logo { font-family: 'Bungee', sans-serif; font-size: 1.35rem; line-height: 0.94; letter-spacing: 0.04em; text-transform: uppercase; max-width: 220px; white-space: normal; word-break: break-word; }
+  .logo { font-family: 'IBM Plex Mono', monospace; font-size: 1.35rem; line-height: 0.94; letter-spacing: 0.04em; text-transform: uppercase; max-width: 220px; white-space: normal; word-break: break-word; }
   .nav-links { display: flex; gap: 36px; list-style: none; }
   .nav-links a { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; padding-bottom: 4px; border-bottom: 1px solid transparent; }
   .nav-links a.active, .nav-links a:hover { border-bottom-color: var(--ink); }
@@ -38,8 +38,8 @@
   .made-with img { display: block; width: 88px; height: auto; }
   .footer-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
   .subscribe-form { display: flex; max-width: 420px; margin: 0 auto; gap: 10px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
-  .subscribe-form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid rgba(255,255,255,0.16); border-radius: 1px; background: var(--panel); color: #fff; font: 0.85rem 'Jost', sans-serif; }
-  .subscribe-form button { padding: 12px 20px; border: none; background: var(--panel); color: #fff; font: 0.72rem 'Jost', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .subscribe-form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid rgba(255,255,255,0.16); border-radius: 1px; background: var(--panel); color: #fff; font: 0.85rem 'IBM Plex Mono', monospace; }
+  .subscribe-form button { padding: 12px 20px; border: none; background: var(--panel); color: #fff; font: 0.72rem 'IBM Plex Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
   .subscribe-form button:hover { background: #343434; }
   @media (max-width: 900px) {
     nav { position: relative; min-height: 95px; padding: 20px 24px; flex-wrap: wrap; row-gap: 14px; }

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en"></html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="images/Stamp.png?v=2" type="image/png">
 <title>ABOUT | JAKE YEN PO YEH</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Gloria+Hallelujah&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root { --cream: #000; --ink: #fff; --olive: #c7c7c7; --olive-dark: #202020; --line: rgba(255, 255, 255, 0.3); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Jost', sans-serif; color: var(--ink); background: var(--cream); -webkit-font-smoothing: antialiased; }
+  body { font-family: 'IBM Plex Mono', monospace; color: var(--ink); background: var(--cream); -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
-  nav { display: flex; align-items: center; justify-content: space-between; padding: 28px 48px; border-bottom: 1px solid var(--line); }
-  .logo { font-family: 'Bungee', sans-serif; font-size: 1.35rem; line-height: 0.94; letter-spacing: 0.04em; text-transform: uppercase; max-width: 220px; white-space: normal; word-break: break-word; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 28px 48px; }
+  .logo { font-family: 'IBM Plex Mono', monospace; font-size: 1.35rem; line-height: 0.94; letter-spacing: 0.04em; text-transform: uppercase; max-width: 220px; white-space: normal; word-break: break-word; }
   .nav-links { display: flex; gap: 36px; list-style: none; }
   .nav-links a { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; padding-bottom: 4px; border-bottom: 1px solid transparent; }
   .nav-links a.active, .nav-links a:hover { border-bottom-color: var(--ink); }
@@ -21,10 +21,10 @@
   .nav-right svg { width: 17px; height: 17px; display: block; }
   .content { max-width: 930px; margin: 0 auto; padding: 88px 32px 120px; }
   .eyebrow { color: var(--olive); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 22px; }
-  h1 { font-family: 'Jost', sans-serif; font-size: 2.75rem; font-weight: 500; line-height: 0.95; margin-bottom: 40px; }
+  h1 { font-family: 'IBM Plex Mono', monospace; font-size: 2.75rem; font-weight: 500; line-height: 0.95; margin-bottom: 40px; }
   .about-intro { display: flex; flex-direction: column; gap: 32px; align-items: flex-start; }
   .about-grid { display: grid; gap: 24px; align-items: start; }
-  .about-grid p { font-family: 'Jost', sans-serif; font-size: 1.35rem; line-height: 1.55; }
+  .about-grid p { font-family: 'IBM Plex Mono', monospace; font-size: 1.35rem; line-height: 1.55; }
   .headshot-figure { width: 50%; max-width: 420px; margin: 0; }
   .headshot-frame { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 16px; background: linear-gradient(145deg, #343434, #080808); }
   .headshot { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(100%); }
@@ -32,16 +32,16 @@
   .headshot-credit { margin-top: 10px; color: rgba(255, 255, 255, 0.55); font-size: 0.72rem; letter-spacing: 0.04em; }
   .details { margin-top: 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; border-top: 1px solid var(--line); padding-top: 34px; }
   .details-section + .details-section { margin-top: 54px; }
-  .details h2 { font-family: 'Jost', sans-serif; font-size: 2rem; font-weight: 500; margin-bottom: 20px; }
+  .details h2 { font-family: 'IBM Plex Mono', monospace; font-size: 2rem; font-weight: 500; margin-bottom: 20px; }
   .details ul { list-style: none; display: grid; gap: 13px; }
   .details li { font-size: 0.9rem; line-height: 1.5; }
-  .signature { font-family: 'Gloria Hallelujah', cursive; font-size: 1.15rem; margin-top: 36px; }
+  .signature { font-family: 'IBM Plex Mono', monospace; font-size: 1.15rem; margin-top: 36px; }
   footer { background: #000; color: #fff; padding: 44px 32px 24px; text-align: center; }
   footer h2 { font-size: 2rem; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 10px; }
   footer p.sub { color: rgba(255, 255, 255, 0.72); font-size: 0.85rem; margin-bottom: 26px; }
   .subscribe-form { display: flex; max-width: 420px; margin: 0 auto; gap: 10px; }
-  .subscribe-form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1px; background: #202020; color: #fff; font: 0.85rem 'Jost', sans-serif; }
-  .subscribe-form button { padding: 12px 20px; border: none; background: #202020; color: #fff; font: 0.72rem 'Jost', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .subscribe-form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1px; background: #202020; color: #fff; font: 0.85rem 'IBM Plex Mono', monospace; }
+  .subscribe-form button { padding: 12px 20px; border: none; background: #202020; color: #fff; font: 0.72rem 'IBM Plex Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
   .subscribe-form button:hover { background: #343434; }
   .footer-bottom { max-width: 1160px; margin: 38px auto 0; padding: 22px 0 0 40px; border-top: 1px solid rgba(244,241,232,0.25); display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 14px 24px; font-size: 0.7rem; letter-spacing: 0.05em; position: relative; }
   .footer-bottom .made-with { color: #cfcab8; margin-right: auto; }
@@ -49,7 +49,7 @@
   .footer-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
   .footer-bottom .subscribe-form { position: absolute; top: 50%; left: 50%; margin: 0; transform: translate(-50%, -50%); }
   @media (max-width: 600px) { .footer-bottom { padding: 18px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 16px 12px; } .footer-bottom .subscribe-form { position: static; grid-column: 1 / -1; grid-row: 1; width: 100%; transform: none; } .footer-bottom .made-with { grid-column: 1; grid-row: 2; margin-right: 0; align-self: center; } .made-with img { width: 48px; } .footer-links { grid-column: 2; grid-row: 2; gap: 8px 12px; justify-content: flex-end; align-items: center; } }
-  @media (max-width: 900px) { nav { position: relative; min-height: 95px; padding: 20px 24px; flex-wrap: wrap; row-gap: 14px; } .logo { flex: 1 1 180px; max-width: 180px; font-size: clamp(0.78rem, 3.8vw, 1.2rem); line-height: 0.96; } .nav-right { position: absolute; top: 20px; right: 24px; } .nav-links { order: 3; flex-basis: 100%; min-width: 0; width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; } .nav-links li { min-width: 0; text-align: center; } .nav-links a { font-size: clamp(0.48rem, 2.5vw, 0.65rem); letter-spacing: 0.08em; white-space: nowrap; } .content { padding: 64px 24px 90px; } .about-intro, .details { grid-template-columns: 1fr; gap: 30px; } .headshot-figure { width: 50%; max-width: 300px; } .details { margin-top: 70px; } h1 { font-size: 3rem; } }
+  @media (max-width: 900px) { nav { position: relative; min-height: 95px; padding: 20px 24px; flex-wrap: wrap; row-gap: 14px; } .logo { flex: 1 1 180px; max-width: 180px; font-size: clamp(0.78rem, 3.8vw, 1.2rem); line-height: 0.96; } .nav-right { position: absolute; top: 20px; right: 24px; } .nav-links { order: 3; flex-basis: 100%; min-width: 0; width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; } .nav-links li { min-width: 0; text-align: center; } .nav-links a { font-size: clamp(0.48rem, 2.5vw, 0.65rem); letter-spacing: 0.08em; white-space: nowrap; } .content { padding: 64px 24px 90px; } .about-intro, .details { grid-template-columns: 1fr; gap: 30px; } .headshot-figure { width: 50%; max-width: 300px; } .details { margin-top: 70px; } h1 { font-size: 3rem; } }
 </style>
 </head>
 <body>
@@ -57,8 +57,9 @@
     <div class="logo">JAKE YEN PO YEH</div>
     <ul class="nav-links">
       <li><a href="index.html">HOME</a></li>
-      <li><a href="artworks.html">ARTWORKS</a></li>
-      <li><a href="patrons.html">PATRONS</a></li>
+      <li><a href="artworks.html">CURRENT</a></li>
+      <li><a href="academic.html">ACADEMIC</a></li>
+      <li><a href="resume.html">RESUME</a></li>
       <li><a href="inquire.html">INQUIRE</a></li>
       <li><a href="about.html" class="active">ABOUT</a></li>
     </ul>
@@ -68,7 +69,7 @@
   </nav>
 
   <main class="content">
-    <h1>About</h1>
+    <h1>ABOUT</h1>
     <div class="about-intro">
       <figure class="headshot-figure">
         <div class="headshot-frame">
@@ -77,41 +78,8 @@
         <figcaption class="headshot-credit">Photo: Ellina Chetverikova</figcaption>
       </figure>
       <div class="about-grid">
-        <p>Jake Yeh is an artist born in Taipei, Taiwan. His work is largely representational, with a specific focus on plein air painting, figure, and portraiture. His current project is a series of still life paintings that tell the story of Asian American immigrant life in the US. He continues to explore his ways of working while pursuing his studies in realism at Lyme Academy of Fine Arts, and hopes to keep walking this lifelong path and bring others along with him.</p>
+        <p>Jake Yeh is a representational painter and aspiring teacher born in Taipei, Taiwan, and currently based in the Tristate Area. Working primarily in oil, he continues to contemplate the fine line between realism and abstraction during his training at Lyme Academy of Fine Arts, where he is fine-tuning his techniques. For his teaching philosophy, he believes the best way to learn painting is to paint what you love, continuously. He hopes to keep walking this lifelong path and bring others along with him.</p>
         <div class="signature">Jake Yen Po Yeh 葉彥伯</div>
-      </div>
-    </div>
-
-    <div class="details">
-      <div>
-        <section class="details-section">
-          <h2>Exhibition</h2>
-          <ul>
-            <li>2026 — <strong>Moment / Memory - Traces of Presence</strong>, IMUR Gallery, Jersey City, New Jersey</li>
-            <li>2026 — <strong>Bold Strokes Exhibition</strong>, Salmagundi Art Club, New York, New York</li>
-            <li>2026 — <strong>Garden State Art Weekend</strong> with Underground Portrait Society, Montclair, New Jersey</li>
-            <li>2025 — <strong>Annual Scholarship Winners Exhibition Group Show</strong>, Art Students League of New York, New York, New York</li>
-            <li>2025 — <strong>Student Art Show</strong>, Fine Art Academy of Montclair, Montclair, New Jersey</li>
-          </ul>
-        </section>
-      </div>
-      <div>
-        <section class="details-section">
-          <h2>Award</h2>
-          <ul>
-            <li>2024 — Winner of the Merit Scholarship, Art Students League of New York</li>
-          </ul>
-        </section>
-        <section class="details-section">
-          <h2>Education</h2>
-          <ul>
-            <li>Lyme Academy of Fine Arts</li>
-            <li>Fine Art Academy of Montclair</li>
-            <li>Art Students League of New York</li>
-            <li>New York Academy of Art</li>
-
-          </ul>
-        </section>
       </div>
     </div>
   </main>
@@ -124,8 +92,9 @@
         <button type="submit">Subscribe</button>
       </form>
       <div class="footer-links">
-        <a href="artworks.html">Artworks</a>
-        <a href="patrons.html">Patrons</a>
+        <a href="artworks.html">Current</a>
+        <a href="academic.html">Academic</a>
+        <a href="resume.html">Resume</a>
         <a href="inquire.html">Inquire</a>
         <a href="about.html">About</a>
         <a href="https://instagram.com/jakeyeh_art">Instagram</a>

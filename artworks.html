@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="images/Stamp.png?v=2" type="image/png">
-<title>ARTWORKS | JAKE YEN PO YEH</title>
+<title>CURRENT | JAKE YEN PO YEH</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --cream: #000;
@@ -20,7 +20,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    font-family: 'Jost', sans-serif;
+    font-family: 'IBM Plex Mono', monospace;
     color: var(--ink);
     background: var(--cream);
     overflow-x: hidden;
@@ -35,12 +35,11 @@
     align-items: center;
     justify-content: space-between;
     padding: 28px 48px;
-    border-bottom: 1px solid var(--line);
     background: var(--cream);
   }
 
   .logo {
-    font-family: 'Bungee', sans-serif;
+    font-family: 'IBM Plex Mono', monospace;
     font-size: 1.35rem;
     line-height: 0.94;
     letter-spacing: 0.04em;
@@ -77,13 +76,13 @@
 
   /* ---------- LAYOUT ---------- */
   .page {
-    max-width: 1240px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 46px 40px 100px;
+    padding: 32px 40px 100px;
   }
 
   .gallery-note {
-    margin-bottom: 18px;
+    margin-bottom: 38px;
     color: rgba(255, 255, 255, 0.56);
     font-size: 0.78rem;
     line-height: 1.5;
@@ -92,7 +91,8 @@
   .artwork-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    gap: 28px 18px;
+    align-items: start;
   }
 
   .painting-card {
@@ -110,24 +110,20 @@
   }
 
   .painting-img {
-    aspect-ratio: 1 / 1;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
     background: transparent;
-    overflow: hidden;
   }
 
   .painting-img img {
     width: 100%;
-    height: 100%;
+    height: auto;
+    max-height: none;
     object-fit: contain;
     display: block;
-    transition: transform 220ms ease;
   }
-
-  .painting-button:hover img, .painting-button:focus-visible img { transform: scale(1.04); }
 
   .lightbox[hidden] { display: none; }
   .lightbox {
@@ -168,7 +164,7 @@
     background: #202020;
     color: #fff;
     cursor: pointer;
-    font: 1.5rem/1 'Jost', sans-serif;
+    font: 1.5rem/1 'IBM Plex Mono', monospace;
   }
   .lightbox-close { top: 20px; right: 24px; }
   .lightbox-prev { left: 20px; top: 50%; transform: translateY(-50%); }
@@ -176,7 +172,7 @@
   .lightbox-close:hover, .lightbox-nav:hover { background: #343434; }
 
   @media (max-width: 800px) {
-    .artwork-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .artwork-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
     .lightbox { padding: 56px 24px 24px; }
     .lightbox-content { grid-template-columns: 1fr; gap: 14px; justify-items: center; }
     .lightbox-image { max-height: calc(100dvh - 170px); }
@@ -186,6 +182,7 @@
   }
 
   @media (max-width: 480px) {
+    .artwork-grid { grid-template-columns: 1fr; gap: 32px; }
     .lightbox { padding: 56px 12px 18px; }
     .lightbox-image { max-width: calc(100vw - 24px); max-height: calc(100dvh - 150px); }
     .lightbox-close { top: 12px; right: 12px; }
@@ -220,8 +217,8 @@
   footer h2 { font-size: 2rem; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 10px; }
   footer p.sub { color: rgba(255, 255, 255, 0.72); font-size: 0.85rem; margin-bottom: 26px; }
   .subscribe-form { display: flex; max-width: 420px; margin: 0 auto; gap: 10px; }
-  .subscribe-form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1px; background: #202020; color: #fff; font: 0.85rem 'Jost', sans-serif; }
-  .subscribe-form button { padding: 12px 20px; border: none; background: #202020; color: #fff; font: 0.72rem 'Jost', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .subscribe-form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1px; background: #202020; color: #fff; font: 0.85rem 'IBM Plex Mono', monospace; }
+  .subscribe-form button { padding: 12px 20px; border: none; background: #202020; color: #fff; font: 0.72rem 'IBM Plex Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
   .subscribe-form button:hover { background: #343434; }
   .footer-bottom { max-width: 1160px; margin: 38px auto 0; padding: 22px 0 0 40px; border-top: 1px solid rgba(244,241,232,0.25); display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 14px 24px; font-size: 0.7rem; letter-spacing: 0.05em; position: relative; }
   .footer-bottom .made-with { color: #cfcab8; margin-right: auto; }
@@ -247,7 +244,7 @@
       line-height: 0.96;
     }
     .nav-right { position: absolute; top: 20px; right: 24px; }
-    .nav-links { order: 3; flex-basis: 100%; min-width: 0; width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+    .nav-links { order: 3; flex-basis: 100%; min-width: 0; width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; }
     .nav-links li { min-width: 0; text-align: center; }
     .nav-links a { font-size: clamp(0.48rem, 2.5vw, 0.65rem); letter-spacing: 0.08em; white-space: nowrap; }
   }
@@ -260,8 +257,9 @@
     <div class="logo">JAKE YEN PO YEH</div>
     <ul class="nav-links">
       <li><a href="index.html">HOME</a></li>
-      <li><a href="artworks.html" class="active">ARTWORKS</a></li>
-      <li><a href="patrons.html">PATRONS</a></li>
+      <li><a href="artworks.html" class="active">CURRENT</a></li>
+      <li><a href="academic.html">ACADEMIC</a></li>
+      <li><a href="resume.html">RESUME</a></li>
       <li><a href="inquire.html">INQUIRE</a></li>
       <li><a href="about.html">ABOUT</a></li>
     </ul>
@@ -300,8 +298,9 @@
         <button type="submit">Subscribe</button>
       </form>
       <div class="footer-links">
-        <a href="artworks.html">Artworks</a>
-        <a href="patrons.html">Patrons</a>
+        <a href="artworks.html">Current</a>
+        <a href="academic.html">Academic</a>
+        <a href="resume.html">Resume</a>
         <a href="inquire.html">Inquire</a>
         <a href="about.html">About</a>
         <a href="https://instagram.com/jakeyeh_art">Instagram</a>
