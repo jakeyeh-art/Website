@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/Stamp.png" type="image/png">
 <title>CURRENT | JAKE YEN PO YEH</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,15 +39,21 @@
   }
 
   .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 1.35rem;
     line-height: 0.94;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    max-width: 220px;
+    max-width: 250px;
     white-space: normal;
     word-break: break-word;
   }
+
+  .logo img { width: 1.1em; height: 1.1em; flex: 0 0 auto; }
+  .logo span { min-width: 0; }
 
   .nav-links {
     display: flex;
@@ -241,20 +247,16 @@
   .subscribe-form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1px; background: #202020; color: #fff; font: 0.85rem 'IBM Plex Mono', monospace; }
   .subscribe-form button { padding: 12px 20px; border: none; background: #202020; color: #fff; font: 0.72rem 'IBM Plex Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
   .subscribe-form button:hover { background: #343434; }
-  .footer-bottom { max-width: 1160px; margin: 38px auto 0; padding: 22px 0 0 40px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px 24px; font-size: 0.7rem; letter-spacing: 0.05em; }
-  .footer-bottom .made-with { grid-column: 1; justify-self: start; color: #cfcab8; margin-right: 0; }
-  .made-with img { display: block; width: 88px; height: auto; }
-  .footer-links { grid-column: 2; justify-self: center; display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
-  .footer-bottom .subscribe-form { grid-column: 3; justify-self: end; position: static; width: 100%; max-width: 300px; margin: 0; }
-  .footer-bottom .subscribe-form input { padding: 10px; font-size: 0.75rem; }
-  .footer-bottom .subscribe-form button { padding: 10px 12px; font-size: 0.68rem; }
+  .footer-bottom { max-width: 1160px; margin: 38px auto 0; padding: 22px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px 24px; font-size: 0.7rem; letter-spacing: 0.05em; }
+  .footer-bottom .subscribe-form { grid-column: 2; justify-self: center; position: static; width: 100%; max-width: 300px; margin: 0; align-items: stretch; }
+  .footer-bottom .subscribe-form input, .footer-bottom .subscribe-form button { box-sizing: border-box; height: 38px; }
+  .footer-bottom .subscribe-form input { padding: 10px; border: 0; outline: 0; box-shadow: none; font-size: 0.75rem; }
+  .footer-bottom .subscribe-form input:focus { outline: 0; box-shadow: none; background: #343434; }
+  .footer-bottom .subscribe-form button { display: flex; align-items: center; justify-content: center; padding: 10px 12px; font-size: 0.68rem; white-space: nowrap; }
 
   @media (max-width: 600px) {
-    .footer-bottom { padding: 18px 0 0; grid-template-columns: auto 1fr; gap: 16px 12px; }
+    .footer-bottom { padding: 18px 0 0; grid-template-columns: 1fr; gap: 16px 12px; }
     .footer-bottom .subscribe-form { grid-column: 1 / -1; grid-row: 1; width: 100%; max-width: none; justify-self: stretch; }
-    .footer-bottom .made-with { grid-column: 1; grid-row: 2; align-self: center; }
-    .made-with img { width: 48px; }
-    .footer-links { grid-column: 2; grid-row: 2; gap: 8px 12px; justify-content: flex-end; align-items: center; }
   }
 
   @media (max-width: 800px) {
@@ -277,7 +279,7 @@
 <body>
 
   <nav>
-    <div class="logo">JAKE YEN PO YEH</div>
+    <a class="logo" href="index.html"><span>JAKE YEN PO YEH</span><img src="images/Stamp.png" alt="" aria-hidden="true"></a>
     <ul class="nav-links">
       <li><a href="artworks.html" class="active">CURRENT</a></li>
       <li><a href="academic.html">ACADEMIC</a></li>
@@ -328,19 +330,10 @@
 
   <footer>
     <div class="footer-bottom">
-      <div class="made-with"><img src="https://raw.githubusercontent.com/jakeyeh-art/Website/main/images/Stamp.png" alt="Jake Yeh stamp" onerror="this.hidden = true; this.nextElementSibling.hidden = false;"><span hidden>Built by Jake Yeh</span></div>
       <form class="subscribe-form" action="https://formspree.io/f/xjyvbdlr" method="POST">
-        <input type="email" name="email" placeholder="Email Address" autocomplete="email" required>
-        <button type="submit">Subscribe</button>
+        <input type="email" name="email" placeholder="EMAIL ADDRESS" autocomplete="email" required>
+        <button type="submit">SUBSCRIBE</button>
       </form>
-      <div class="footer-links">
-        <a href="artworks.html">Current</a>
-        <a href="academic.html">Academic</a>
-        <a href="resume.html">Resume</a>
-        <a href="inquire.html">Inquire</a>
-        <a href="about.html">About</a>
-        <a href="https://instagram.com/jakeyeh_art">Instagram</a>
-      </div>
     </div>
   </footer>
 
