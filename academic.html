@@ -81,22 +81,44 @@
     padding: 32px 40px 100px;
   }
 
-  .gallery-note {
-    margin-bottom: 38px;
-    color: rgba(255, 255, 255, 0.56);
-    font-size: 0.78rem;
-    line-height: 1.5;
+  .academic-layout {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
   }
 
-  .artwork-grid {
+  .academic-sidebar {
+    position: sticky;
+    top: 32px;
+  }
+
+  .academic-sidebar ul {
+    list-style: none;
+    display: grid;
+    gap: 16px;
+  }
+
+  .academic-sidebar a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.82rem;
+  }
+
+  .academic-sidebar a:hover,
+  .academic-sidebar a:focus-visible {
+    color: #fff;
+  }
+
+  .academic-groups {
     display: flex;
     flex-direction: column;
-    gap: 48px;
+    gap: 56px;
   }
 
   .year-section { display: flex; flex-direction: column; gap: 18px; }
   .year-heading { font-size: 1.25rem; font-weight: 500; margin-bottom: 0; }
   .year-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 18px; align-items: start; }
+  .empty-group-message { color: rgba(255, 255, 255, 0.56); font-size: 0.78rem; }
 
   .painting-card {
     min-width: 0;
@@ -171,7 +193,7 @@
   .lightbox-close:hover, .lightbox-nav:hover { background: #343434; }
 
   @media (max-width: 800px) {
-    .artwork-grid { gap: 32px; }
+    .academic-layout { grid-template-columns: 140px minmax(0, 1fr); gap: 24px; }
     .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
     .lightbox { padding: 56px 24px 24px; }
     .lightbox-content { grid-template-columns: 1fr; justify-items: center; }
@@ -181,6 +203,9 @@
   }
 
   @media (max-width: 480px) {
+    .academic-layout { grid-template-columns: 1fr; gap: 28px; }
+    .academic-sidebar { position: static; }
+    .academic-sidebar ul { display: flex; flex-wrap: wrap; gap: 12px 24px; }
     .year-grid { grid-template-columns: 1fr; gap: 32px; }
     .lightbox { padding: 56px 12px 18px; }
     .lightbox-image { max-width: calc(100vw - 24px); max-height: calc(100dvh - 150px); }
@@ -268,9 +293,25 @@
   </nav>
 
   <main class="page">
-    <p class="gallery-note">Academic work will be added here as it becomes available.</p>
-    <div class="artwork-grid" id="artwork-grid">
-      <p class="gallery-message">Loading academic works...</p>
+    <div class="academic-layout">
+      <aside class="academic-sidebar" aria-label="Academic work groups">
+        <ul>
+          <li><a href="#fall-2026">FALL 2026</a></li>
+          <li><a href="#winter-2027">WINTER 2027</a></li>
+        </ul>
+      </aside>
+      <div class="academic-groups">
+        <section class="year-section" id="fall-2026">
+          <h2 class="year-heading">FALL 2026</h2>
+          <div class="year-grid" id="fall-2026-grid">
+            <p class="gallery-message">Loading academic works...</p>
+          </div>
+        </section>
+        <section class="year-section" id="winter-2027">
+          <h2 class="year-heading">WINTER 2027</h2>
+          <p class="empty-group-message">No photos yet.</p>
+        </section>
+      </div>
     </div>
   </main>
 
@@ -304,7 +345,7 @@
   </footer>
 
   <script>
-    const artworkGrid = document.getElementById('artwork-grid');
+    const artworkGrid = document.getElementById('fall-2026-grid');
     const lightbox = document.getElementById('lightbox');
     const lightboxImage = document.getElementById('lightbox-image');
     const lightboxClose = document.getElementById('lightbox-close');
@@ -350,38 +391,20 @@
           return;
         }
         artworks = artworks.map(file => {
-          const yearMatch = file.name.match(/\b(20\d{2})\b/);
           return {
             image: file.download_url,
-            year: yearMatch ? yearMatch[1] : null
           };
         });
-        const grouped = artworks.reduce((groups, artwork) => {
-          const year = artwork.year || '';
-          if (!groups[year]) groups[year] = [];
-          groups[year].push(artwork);
-          return groups;
-        }, {});
-        const sortedYears = Object.keys(grouped).sort((a, b) => {
-          if (!a) return 1;
-          if (!b) return -1;
-          return Number(b) - Number(a);
-        });
         let globalIndex = 0;
-        artworkGrid.innerHTML = sortedYears.map(year => {
-          const cards = grouped[year].map(artwork => {
-            const index = globalIndex++;
-            return `
-              <div class="painting-card">
-                <button type="button" class="painting-button" data-index="${index}" aria-label="Open academic artwork">
-                  <div class="painting-img"><img src="${artwork.image}" alt="" loading="lazy"></div>
-                </button>
-              </div>
-            `;
-          }).join('');
-          return year
-            ? `<section class="year-section"><h2 class="year-heading">${year}</h2><div class="year-grid">${cards}</div></section>`
-            : `<div class="year-grid">${cards}</div>`;
+        artworkGrid.innerHTML = artworks.map(artwork => {
+          const index = globalIndex++;
+          return `
+            <div class="painting-card">
+              <button type="button" class="painting-button" data-index="${index}" aria-label="Open academic artwork">
+                <div class="painting-img"><img src="${artwork.image}" alt="" loading="lazy"></div>
+              </button>
+            </div>
+          `;
         }).join('');
         artworkGrid.querySelectorAll('.painting-button').forEach(button => {
           button.addEventListener('click', () => {
