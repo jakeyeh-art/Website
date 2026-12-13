@@ -81,12 +81,43 @@
     padding: 32px 40px 100px;
   }
 
-  .gallery-note {
-    margin-bottom: 38px;
-    color: rgba(255, 255, 255, 0.56);
-    font-size: 0.78rem;
-    line-height: 1.5;
+  .current-layout {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
   }
+
+  .current-sidebar {
+    position: sticky;
+    top: 32px;
+  }
+
+  .current-sidebar ul {
+    list-style: none;
+    display: grid;
+    gap: 16px;
+  }
+
+  .current-sidebar a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.82rem;
+  }
+
+  .current-sidebar a:hover,
+  .current-sidebar a:focus-visible {
+    color: #fff;
+  }
+
+  .current-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  .current-section { display: flex; flex-direction: column; gap: 18px; }
+  .current-heading { font-size: 1.25rem; font-weight: 500; margin-bottom: 0; }
+  .empty-group-message { color: rgba(255, 255, 255, 0.56); font-size: 0.78rem; }
 
   .artwork-grid {
     display: grid;
@@ -172,6 +203,7 @@
   .lightbox-close:hover, .lightbox-nav:hover { background: #343434; }
 
   @media (max-width: 800px) {
+    .current-layout { grid-template-columns: 140px minmax(0, 1fr); gap: 24px; }
     .artwork-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
     .lightbox { padding: 56px 24px 24px; }
     .lightbox-content { grid-template-columns: 1fr; gap: 14px; justify-items: center; }
@@ -182,6 +214,9 @@
   }
 
   @media (max-width: 480px) {
+    .current-layout { grid-template-columns: 1fr; gap: 28px; }
+    .current-sidebar { position: static; }
+    .current-sidebar ul { display: flex; flex-wrap: wrap; gap: 12px 24px; }
     .artwork-grid { grid-template-columns: 1fr; gap: 32px; }
     .lightbox { padding: 56px 12px 18px; }
     .lightbox-image { max-width: calc(100vw - 24px); max-height: calc(100dvh - 150px); }
@@ -269,9 +304,25 @@
   </nav>
 
   <main class="page">
-    <p class="gallery-note">New works will be added as they become available, so please check back regularly. Instagram, however, is the main source for updates.</p>
-    <div class="artwork-grid" id="artwork-grid">
-      <p class="gallery-message">Loading artworks...</p>
+    <div class="current-layout">
+      <aside class="current-sidebar" aria-label="Current work groups">
+        <ul>
+          <li><a href="#en-plein-air">EN PLEIN AIR</a></li>
+          <li><a href="#studio">STUDIO</a></li>
+        </ul>
+      </aside>
+      <div class="current-groups">
+        <section class="current-section" id="en-plein-air">
+          <h2 class="current-heading">EN PLEIN AIR</h2>
+          <p class="empty-group-message">No photos yet.</p>
+        </section>
+        <section class="current-section" id="studio">
+          <h2 class="current-heading">STUDIO</h2>
+          <div class="artwork-grid" id="artwork-grid">
+            <p class="gallery-message">Loading artworks...</p>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
 
