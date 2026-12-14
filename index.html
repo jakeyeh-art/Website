@@ -379,8 +379,9 @@
       font-size: clamp(0.78rem, 3.8vw, 1.2rem);
       line-height: 0.96;
     }
-    .nav-links { order: 3; flex-basis: 100%; justify-content: space-between; gap: 12px; }
-    .nav-links a { font-size: 0.65rem; }
+    .nav-links { order: 3; flex-basis: 100%; min-width: 0; width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+    .nav-links li { min-width: 0; text-align: center; }
+    .nav-links a { font-size: clamp(0.48rem, 2.5vw, 0.65rem); letter-spacing: 0.08em; white-space: nowrap; }
     .shop { padding: 24px; }
     .featured-artwork { grid-template-columns: 1fr; gap: 28px; }
     .quote-section { padding: 60px 24px 40px; }
