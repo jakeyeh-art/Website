@@ -303,7 +303,9 @@
       <div class="current-groups">
         <section class="current-section" id="en-plein-air">
           <h2 class="current-heading">EN PLEIN AIR</h2>
-          <p class="empty-group-message">No photos yet.</p>
+          <div class="artwork-grid" id="plein-air-grid">
+            <p class="gallery-message">Loading artworks...</p>
+          </div>
         </section>
         <section class="current-section" id="studio">
           <h2 class="current-heading">STUDIO</h2>
@@ -339,6 +341,7 @@
 
   <script>
     const artworkGrid = document.getElementById('artwork-grid');
+    const pleinAirGrid = document.getElementById('plein-air-grid');
     const lightbox = document.getElementById('lightbox');
     const lightboxImage = document.getElementById('lightbox-image');
     const lightboxTitle = document.getElementById('lightbox-title');
@@ -360,10 +363,40 @@
       'garden path in late bloom': '$310.00',
       'rooftops at dusk': '$380.00'
     };
+    const pleinAirArtworks = [
+      { file: '1 Willowdell Arch.jpg', title: 'Willowdell Arch', price: '$1,000.00' },
+      { file: '2 Mercy by the sea.jpg', title: 'Mercy by the Sea', price: '$1,000.00' },
+      { file: '3 Soundview Beach.jpg', title: 'Soundview Beach', price: '$1,000.00' },
+      { file: '4 Machimoodus.jpg', title: 'Machimoodus', price: '$1,000.00' },
+      { file: '5 擱淺.jpg', title: '擱淺', price: '$1,000.00' },
+      { file: '6 Old Lyme Church.jpg', title: 'Old Lyme Church', price: '$1,000.00' }
+    ].map(artwork => ({
+      ...artwork,
+      image: `images/plein-air/${encodeURIComponent(artwork.file)}`
+    }));
+    let displayedArtworks = [];
+    let activeArtworkIndex = 0;
+
+    function renderPleinAir() {
+      pleinAirGrid.innerHTML = pleinAirArtworks.map((artwork, index) => `
+        <div class="painting-card">
+          <button type="button" class="painting-button plein-air-button" data-index="${index}" aria-label="Open ${artwork.title}">
+            <div class="painting-img"><img src="${artwork.image}" alt="${artwork.title}" loading="lazy"></div>
+          </button>
+        </div>
+      `).join('');
+      pleinAirGrid.querySelectorAll('.painting-button').forEach(button => {
+        button.addEventListener('click', () => {
+          displayedArtworks = pleinAirArtworks;
+          showArtwork(Number(button.dataset.index));
+          lightbox.hidden = false;
+          lightboxClose.focus();
+        });
+      });
+    }
     const imageExtensions = /\.(avif|gif|jpe?g|png|webp)$/i;
     const contentsUrl = 'https://api.github.com/repos/jakeyeh-art/Website/contents/images/artworks?ref=main';
     let artworks = [];
-    let activeArtworkIndex = 0;
 
     function titleFromFilename(filename) {
       const normalizedName = filename.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
@@ -382,8 +415,8 @@
     }
 
     function showArtwork(index) {
-      activeArtworkIndex = (index + artworks.length) % artworks.length;
-      const artwork = artworks[activeArtworkIndex];
+      activeArtworkIndex = (index + displayedArtworks.length) % displayedArtworks.length;
+      const artwork = displayedArtworks[activeArtworkIndex];
       lightboxImage.src = artwork.image;
       lightboxImage.alt = artwork.title;
       lightboxTitle.textContent = artwork.title;
@@ -394,6 +427,8 @@
       lightbox.hidden = true;
       lightboxImage.removeAttribute('src');
     }
+
+    renderPleinAir();
 
     fetch(contentsUrl)
       .then(response => {
@@ -435,6 +470,7 @@
         `).join('');
         artworkGrid.querySelectorAll('.painting-button').forEach(button => {
           button.addEventListener('click', () => {
+            displayedArtworks = artworks;
             showArtwork(Number(button.dataset.index));
             lightbox.hidden = false;
             lightboxClose.focus();
